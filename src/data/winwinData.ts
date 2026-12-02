@@ -4,12 +4,6 @@ export interface UniversePreview {
   headline: string;
   summary: string;
   highlights: string[];
-  sampleFixture: {
-    competition: string;
-    match: string;
-    context: string;
-    odds: { label: string; value: string }[];
-  };
 }
 
 export interface AdvantageItem {
@@ -27,9 +21,15 @@ export interface ComparisonRow {
   standardFriction: string;
 }
 
+export interface OnboardingStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
 export interface TestimonialItem {
   id: string;
-  category: 'sports' | 'mobile';
+  category: 'switch' | 'trust';
   categoryLabel: string;
   quote: string;
   author: string;
@@ -41,189 +41,173 @@ export const UNIVERSE_PREVIEWS: UniversePreview[] = [
   {
     id: 'sports',
     label: 'Sports',
-    headline: 'Pré-match et direct sur une même vue lisible',
+    headline: 'Un bookmaker lisible du pré-match jusqu’au direct',
     summary:
-      'Accédez aux rencontres Top LIVE et Top pré-match sans changer de page, avec sélection directe des cotes 1X2, favoris et alertes par rencontre.',
+      'WinWin met l’essentiel sous vos yeux dès l’ouverture : compétitions phares en Top LIVE et Top pré-match, sans bannières agressives ni menus cachés.',
     highlights: [
-      'Disciplines dédiées : Football, Tennis, Basketball, Hockey sur glace, Volleyball',
-      'Repères immédiats : heure de coup d’envoi, score en cours et marchés principaux',
-      'Bouton central Bet slip accessible à tout moment depuis la barre inférieure',
+      'Sports majeurs en accès direct : Football, Tennis, Basketball, Hockey, Volleyball',
+      'Repères immédiats des rencontres en cours et à venir sur une seule vue',
+      'Alertes de match et favoris intégrés pour suivre vos équipes sans effort',
     ],
-    sampleFixture: {
-      competition: 'Brazil · Copa do Brasil (aperçu visuel de l’application)',
-      match: 'America Natal — Corinthians Paulista',
-      context: '0 : 0 · Marché 1X2',
-      odds: [
-        { label: 'W1', value: '7.02' },
-        { label: 'X', value: '3.21' },
-        { label: 'W2', value: '1.67' },
-      ],
-    },
   },
   {
     id: 'esports',
     label: 'Esports',
-    headline: 'Compétitions numériques classées par discipline',
+    headline: 'Les compétitions Esports au même niveau que le sport classique',
     summary:
-      'Retrouvez l’onglet Esports directement dans la barre principale pour passer des tournois majeurs aux marchés en direct sans navigation profonde.',
+      'Inutile de changer de plateforme : l’onglet Esports figure au premier rang de la navigation WinWin avec la même clarté de lecture.',
     highlights: [
-      'Accès direct depuis le bandeau supérieur Sports / Esports / Casino',
-      'Structure de cotes homogène avec l’interface sportive pour limiter les erreurs',
-      'Suivi simplifié des rencontres favorites via l’étoile et la cloche d’alerte',
+      'Navigation directe depuis le bandeau principal de l’application',
+      'Présentation homogène des rencontres pour éviter toute confusion',
+      'Historique centralisé pour garder une vue claire de votre activité',
     ],
-    sampleFixture: {
-      competition: 'ATP · Madrid Doubles (aperçu visuel pré-match)',
-      match: 'Venus / Murray — Doumbia / Reboul',
-      context: '02.05.24 · 13:00 · 1X2',
-      odds: [
-        { label: 'W1', value: '1.85' },
-        { label: 'W2', value: '1.92' },
-      ],
-    },
   },
   {
     id: 'casino',
     label: 'Casino',
-    headline: 'Transition immédiate entre paris et tables de jeu',
+    headline: 'Un écosystème complet avec un seul compte',
     summary:
-      'Un seul compte et une même ergonomie épurée pour explorer l’espace Casino sans fenêtre surgissante ni surcharge graphique.',
+      'En choisissant WinWin, vous accédez aussi à l’espace Casino dans la même interface sobre, sans multiplication de fenêtres ni surcharge visuelle.',
     highlights: [
-      'Contraste élevé sur fond clair pour préserver le confort de lecture',
-      'Barre de navigation persistante : Populaire, Favoris, Bet slip, Historique, Menu',
+      'Un seul espace joueur pour l’ensemble des univers disponibles',
+      'Contraste clair et reposant pensé pour le confort sur mobile',
       'Recherche globale accessible en un geste depuis l’en-tête',
     ],
-    sampleFixture: {
-      competition: 'Navigation unifiée WinWin',
-      match: 'Sports · Esports · Casino · WinGames',
-      context: 'Bascule en un clic',
-      odds: [
-        { label: 'Top', value: 'Direct' },
-        { label: 'Favoris', value: 'Enregistrés' },
-      ],
-    },
   },
   {
     id: 'wingames',
     label: 'WinGames',
-    headline: 'Jeux instantanés intégrés à l’écosystème WinWin',
+    headline: 'Des jeux rapides intégrés à la même expérience fluide',
     summary:
-      'Des formats courts pensés pour le mobile, directement accessibles à côté des paris sportifs avec le même historique unifié.',
+      'WinGames complète l’offre du bookmaker avec des formats courts accessibles directement à côté des paris sportifs et de l’historique.',
     highlights: [
-      'Onglet dédié WinGames visible dès l’écran d’accueil',
-      'Historique centralisé pour suivre l’ensemble des prises de jeu',
-      'Parcours d’inscription et de connexion simplifié dès le haut de page',
+      'Onglet dédié visible dès l’écran d’accueil de l’application',
+      'Suivi unifié via l’onglet Historique en bas d’écran',
+      'Inscription et connexion rapides mises en avant dès l’ouverture',
     ],
-    sampleFixture: {
-      competition: 'Écosystème mobile WinWin',
-      match: 'Accès rapide · Compte unique',
-      context: 'Log in · Registration',
-      odds: [
-        { label: 'Accès', value: 'Mobile' },
-        { label: 'Ticket', value: '1 geste' },
-      ],
-    },
   },
 ];
 
 export const COMPETITIVE_ADVANTAGES: AdvantageItem[] = [
   {
     number: '01.',
-    title: 'Lisibilité immédiate des cotes et du direct',
+    title: 'La clarté avant la surenchère visuelle',
     summary:
-      'Contrairement aux interfaces saturées de bannières, WinWin hiérarchise clairement Top LIVE, Top pré-match et marchés 1X2 sur fond clair.',
+      'Là où de nombreux bookmakers saturent l’écran de bannières clignotantes, WinWin privilégie une lecture nette sur fond clair.',
     detailRegular:
-      'Repérez instantanément les écarts W1 / X / W2 et basculez d’une rencontre à l’autre en un balayage horizontal sans perdre votre ticket en cours.',
+      'Si vous comparez souvent plusieurs rencontres avant de vous décider, vous gagnez en confort et en rapidité dès la première minute.',
     detailDiscovery:
-      'Chaque carte affiche l’essentiel : compétition, équipes, horaire ou score, et trois boutons de cotes espacés pour éviter toute erreur tactile.',
+      'Même lors d’une première visite, la hiérarchie entre Top LIVE, Top pré-match et disciplines reste intuitive.',
     span: 'wide',
   },
   {
     number: '02.',
-    title: 'Cinq univers réunis sans rupture de parcours',
+    title: 'Cinq univers dans une seule application',
     summary:
-      'Passez de Top à Sports, Esports, Casino ou WinGames depuis une barre d’onglets unique, sans recharger plusieurs applications distinctes.',
+      'Top, Sports, Esports, Casino et WinGames cohabitent dans un parcours unifié, sans devoir multiplier les comptes.',
     detailRegular:
-      'Enchaînez un pari combiné football et une session WinGames tout en conservant l’historique et les favoris sous la même barre inférieure.',
+      'Passez d’un suivi sportif à l’esport ou aux WinGames tout en conservant le même historique et les mêmes repères.',
     detailDiscovery:
-      'Des icônes explicites et des libellés courts permettent de comprendre immédiatement où se trouvent chaque sport et chaque type de jeu.',
+      'Vous découvrez chaque univers à votre rythme grâce à des onglets explicites et bien espacés.',
     span: 'standard',
   },
   {
     number: '03.',
-    title: 'Prise de pari pensée pour le pouce sur mobile',
+    title: 'Une ergonomie pensée d’abord pour le mobile',
     summary:
-      'Le bouton central Bet slip, les filtres de disciplines et les icônes Favoris / Alertes sont positionnés pour une navigation naturelle à une main.',
+      'Boutons d’inscription visibles, filtres horizontaux par sport et barre inférieure directe : tout est calibré pour le pouce.',
     detailRegular:
-      'Consultez votre historique, activez une notification de match via la cloche ou retrouvez vos équipes favorites en deux pressions maximum.',
+      'Retrouvez vos favoris, vos alertes et votre historique en un geste lors de vos déplacements.',
     detailDiscovery:
-      'Les boutons Inscription et Connexion restent visibles dès l’ouverture avec un contraste vert lime franc qui guide l’action principale.',
+      'Les actions essentielles (Registration, Log in, recherche, menu) sont immédiatement identifiables sans tutoriel.',
     span: 'standard',
   },
   {
     number: '04.',
-    title: 'Une identité visuelle sobre qui inspire confiance',
+    title: 'Une image de marque sobre et rassurante',
     summary:
-      'Le duo blanc structuré / vert lime WinWin privilégie la clarté fonctionnelle plutôt que les effets lumineux agressifs.',
+      'Le contraste net entre le blanc d’interface, le noir du monogramme WW et le vert lime WinWin inspire sérieux et maîtrise.',
     detailRegular:
-      'Lecture confortable même en extérieur ou lors de suivis prolongés de matchs en direct, sans fatigue visuelle.',
+      'Un environnement stable et cohérent sur la durée, loin des interfaces tape-à-l’œil qui fatiguent la lecture.',
     detailDiscovery:
-      'Une charte graphique cohérente du monogramme WW jusqu’aux écrans de validation, gage de sérieux dès le premier contact.',
+      'Dès la prise de contact ou l’inscription, vous savez exactement où vous cliquez et ce qui va se passer ensuite.',
     span: 'wide',
   },
 ];
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    criterion: 'Hiérarchie de l’écran d’accueil',
-    winwinApproach: 'Accès direct Log in / Registration, onglets 5 univers et blocs Top LIVE / Top pré-match lisibles.',
-    standardFriction: 'Carrousels promotionnels envahissants qui masquent les rencontres du jour.',
+    criterion: 'Premier contact sur mobile',
+    winwinApproach: 'Boutons Log in et Registration immédiatement lisibles au-dessus des 5 univers.',
+    standardFriction: 'Écrans d’accueil encombrés par des pop-ups et promotions empilées.',
   },
   {
-    criterion: 'Sélection des disciplines',
-    winwinApproach: 'Filtres horizontaux explicites (All, Football, Tennis, Basketball, Ice Hockey, Volleyball).',
-    standardFriction: 'Menus tiroirs multi-niveaux ralentissant l’accès aux matchs.',
+    criterion: 'Accès aux disciplines',
+    winwinApproach: 'Filtres visuels directs (All, Football, Tennis, Basketball, Ice Hockey, Volleyball).',
+    standardFriction: 'Arborescences complexes obligeant à ouvrir plusieurs sous-menus.',
   },
   {
-    criterion: 'Gestion du ticket de pari',
-    winwinApproach: 'Bouton central Bet slip permanent et onglet Historique adjacent dans la barre basse.',
-    standardFriction: 'Panneaux flottants qui recouvrent les cotes pendant la sélection.',
+    criterion: 'Confort de lecture',
+    winwinApproach: 'Fond clair structuré, espacements généreux et accent vert lime uniquement sur l’action.',
+    standardFriction: 'Interfaces sombres saturées de couleurs concurrentes difficiles à lire en journée.',
   },
   {
-    criterion: 'Suivi personnalisé',
-    winwinApproach: 'Rappels par match (cloche) et mise en favori (étoile) intégrés directement sur chaque carte.',
-    standardFriction: 'Options dispersées dans les paramètres du compte.',
+    criterion: 'Suivi et sérénité',
+    winwinApproach: 'Favoris, rappels par match et historique regroupés dans une barre inférieure constante.',
+    standardFriction: 'Historique et préférences dispersés dans des pages secondaires.',
+  },
+];
+
+export const ONBOARDING_STEPS: OnboardingStep[] = [
+  {
+    step: 'Étape 01',
+    title: 'Créer votre accès en quelques instants',
+    description:
+      'Utilisez le bouton vert Registration dès l’ouverture de l’application WinWin pour configurer votre espace personnel.',
+  },
+  {
+    step: 'Étape 02',
+    title: 'Personnaliser vos disciplines favorites',
+    description:
+      'Sélectionnez vos sports ou tournois d’esport favoris avec l’étoile et activez les rappels uniquement sur les matchs qui vous intéressent.',
+  },
+  {
+    step: 'Étape 03',
+    title: 'Profiter d’une plateforme claire au quotidien',
+    description:
+      'Consultez Top LIVE, pré-match et votre historique depuis une seule barre de navigation mobile, ou sollicitez notre équipe via le formulaire ci-dessous.',
   },
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't1',
-    category: 'sports',
-    categoryLabel: 'Paris sportifs',
+    category: 'switch',
+    categoryLabel: 'Changement de bookmaker',
     quote:
-      'On passe du Top LIVE au pré-match sans chercher pendant dix minutes. Les cotes 1X2 ressortent proprement et le ticket reste toujours accessible en bas de l’écran.',
+      'J’ai choisi WinWin surtout pour la clarté de son application mobile. Par rapport à mon ancien bookmaker, je retrouve mes matchs et mes favoris beaucoup plus vite, sans pub intrusive.',
     author: 'Karim B.',
-    context: 'Utilisateur mobile · Exemple provisoire à remplacer',
+    context: 'A adopté WinWin sur mobile · Exemple provisoire à remplacer',
     isProvisional: true,
   },
   {
     id: 't2',
-    category: 'mobile',
-    categoryLabel: 'Expérience mobile',
+    category: 'trust',
+    categoryLabel: 'Confiance & simplicité',
     quote:
-      'L’interface claire repose vraiment les yeux par rapport aux sites surchargés. Ajouter un match en favori ou activer l’alerte se fait en un geste.',
+      'Ce qui m’a rassurée dès le départ, c’est la sobriété de l’interface. Tout est lisible sur fond clair, les boutons sont bien placés et on ne se sent jamais perdu dans les menus.',
     author: 'Sophie L.',
-    context: 'Parieuse occasionnelle · Exemple provisoire à remplacer',
+    context: 'Nouvelle utilisatrice · Exemple provisoire à remplacer',
     isProvisional: true,
   },
   {
     id: 't3',
-    category: 'sports',
-    categoryLabel: 'Paris sportifs',
+    category: 'switch',
+    categoryLabel: 'Usage multi-univers',
     quote:
-      'Avoir le Football, le Tennis et l’Esport sur la même ligne avec un historique clair facilite le suivi au quotidien, surtout en déplacement.',
+      'Avoir le sport, l’esport et WinGames réunis au même endroit avec un historique propre m’a convaincu de passer sur WinWin pour mes sessions du week-end.',
     author: 'Mehdi R.',
-    context: 'Suivi multi-sports · Exemple provisoire à remplacer',
+    context: 'Suivi Football & Esports · Exemple provisoire à remplacer',
     isProvisional: true,
   },
 ];

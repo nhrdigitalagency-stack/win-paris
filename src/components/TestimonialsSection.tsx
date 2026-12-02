@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { TESTIMONIALS } from '../data/winwinData';
 
 export function TestimonialsSection() {
-  const [filter, setFilter] = useState<'all' | 'sports' | 'mobile'>('all');
+  const [filter, setFilter] = useState<'all' | 'switch' | 'trust'>('all');
 
   const visibleTestimonials =
     filter === 'all'
@@ -16,13 +16,13 @@ export function TestimonialsSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#447E06]">
-              Retours utilisateurs
+              Retours rassurants
             </p>
             <h2
               className="mt-2 text-2xl font-extrabold tracking-tight text-[#111315] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
-              Ce qui rassure les joueurs au quotidien
+              Pourquoi ils ont choisi WinWin comme bookmaker
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5A6472]">
               Contenus provisoires présentés à titre d’exemple structurel : remplacez ces citations par vos avis clients vérifiés avant mise en production finale.
@@ -36,8 +36,8 @@ export function TestimonialsSection() {
           >
             {[
               { id: 'all', label: 'Tous' },
-              { id: 'sports', label: 'Paris sportifs' },
-              { id: 'mobile', label: 'Expérience mobile' },
+              { id: 'switch', label: 'Changement de bookmaker' },
+              { id: 'trust', label: 'Confiance & simplicité' },
             ].map((tab) => {
               const isActive = filter === tab.id;
               return (
@@ -46,7 +46,7 @@ export function TestimonialsSection() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setFilter(tab.id as 'all' | 'sports' | 'mobile')}
+                  onClick={() => setFilter(tab.id as 'all' | 'switch' | 'trust')}
                   className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#447E06] ${
                     isActive
                       ? 'bg-[#FFFFFF] text-[#111315] shadow-xs'

@@ -1,7 +1,10 @@
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 
-type ContactSubject = 'Information joueur' | 'Partenariat / Affiliation' | 'Support technique';
+type ContactSubject =
+  | 'Choisir WinWin / Inscription'
+  | 'Découvrir l’application'
+  | 'Partenariat / Affiliation';
 
 interface FormValues {
   fullName: string;
@@ -20,16 +23,16 @@ interface FormErrors {
 }
 
 const SUBJECT_OPTIONS: ContactSubject[] = [
-  'Information joueur',
+  'Choisir WinWin / Inscription',
+  'Découvrir l’application',
   'Partenariat / Affiliation',
-  'Support technique',
 ];
 
 const INITIAL_VALUES: FormValues = {
   fullName: '',
   email: '',
   phone: '',
-  subject: 'Information joueur',
+  subject: 'Choisir WinWin / Inscription',
   message: '',
   consent: false,
 };

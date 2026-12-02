@@ -18,18 +18,18 @@ export function HeroSection() {
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
               <p className="text-sm font-medium text-[#447E06]">
-                Paris sportifs · Esports · Casino · WinGames
+                Bookmaker mobile · Sports · Esports · Casino · WinGames
               </p>
 
               <h1
                 className="mt-4 text-[clamp(2.25rem,4vw,3.65rem)] font-extrabold leading-[1.08] tracking-tight text-[#111315]"
                 style={{ textWrap: 'balance' }}
               >
-                Pariez avec clarté, du pré-match au direct.
+                Pourquoi choisir WinWin comme bookmaker au quotidien.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5A6472] sm:text-lg">
-                WinWin réunit paris sportifs, compétitions esports, casino et WinGames dans une interface mobile conçue pour lire les cotes au premier regard et valider votre ticket sans détour.
+                WinWin se démarque des plateformes encombrées par une interface claire, rapide sur mobile et pensée pour accéder sans effort au sport, à l’esport, au casino et aux WinGames.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -37,7 +37,7 @@ export function HeroSection() {
                   href="#contact"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#7ED321] px-6 py-3 text-sm font-semibold text-[#111315] transition-colors duration-150 hover:bg-[#6EC114] active:translate-y-px whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#111315]"
                 >
-                  <span>Prendre contact</span>
+                  <span>Choisir WinWin &amp; nous contacter</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -45,20 +45,20 @@ export function HeroSection() {
                   href="#avantages"
                   className="inline-flex min-h-[44px] items-center justify-center px-2 py-2 text-sm font-semibold text-[#111315] underline decoration-[#E2E6EC] decoration-2 underline-offset-8 transition-colors hover:decoration-[#7ED321] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#447E06] rounded"
                 >
-                  Explorer les avantages
+                  Voir les avantages compétitifs
                 </a>
               </div>
             </div>
 
-            {/* Sélecteur interactif des 4 univers WinWin */}
+            {/* Découverte des 4 univers WinWin */}
             <div className="mt-10 rounded-xl border border-[#E2E6EC] bg-[#FFFFFF] p-5 sm:p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[#E2E6EC] pb-4">
                 <span className="text-sm font-semibold text-[#111315]">
-                  Aperçu par univers WinWin
+                  Ce que vous offre WinWin
                 </span>
                 <div
                   role="tablist"
-                  aria-label="Univers WinWin"
+                  aria-label="Univers proposés par WinWin"
                   className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F4F6F8] p-1"
                 >
                   {UNIVERSE_PREVIEWS.map((universe) => {
@@ -108,20 +108,20 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Colonne produit : capture authentique de l'application WinWin */}
+          {/* Colonne produit : présentation de l'interface WinWin */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E6EC] bg-[#FFFFFF] p-6 sm:p-8">
               <div className="flex items-center justify-between gap-4 border-b border-[#E2E6EC] pb-4">
                 <div>
                   <p className="text-xs font-medium text-[#5A6472]">
-                    Interface mobile WinWin
+                    Aperçu réel de l’application
                   </p>
                   <p className="text-sm font-bold text-[#111315]">
-                    {activeUniverse.sampleFixture.competition}
+                    Une interface pensée pour la lisibilité
                   </p>
                 </div>
-                <span className="text-xs font-semibold tabular-nums text-[#447E06]">
-                  1X2 · Direct
+                <span className="text-xs font-semibold text-[#447E06]">
+                  Mobile-first
                 </span>
               </div>
 
@@ -130,7 +130,7 @@ export function HeroSection() {
                   {!appImageError ? (
                     <img
                       src="/assets/aistudio/images__1__eed3e71c.jpg"
-                      alt="Capture d'écran de l'application mobile WinWin affichant les cotes en direct, les disciplines sportives et le bouton Bet slip"
+                      alt="Interface officielle de l'application mobile WinWin : boutons Log in et Registration verts, onglets Sports, Esports, Casino, WinGames et matchs en direct"
                       referrerPolicy="no-referrer"
                       onError={() => setAppImageError(true)}
                       className="h-auto w-full rounded-[20px] object-cover"
@@ -142,58 +142,55 @@ export function HeroSection() {
                         Application WinWin
                       </p>
                       <p className="mt-1 text-xs text-[#5A6472]">
-                        Top LIVE · Top pré-match · Bet slip
+                        Interface claire · Accès direct
                       </p>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#F4F6F8] p-4">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#5A6472]">
-                  <span className="font-medium text-[#111315]">{activeUniverse.sampleFixture.match}</span>
-                  <span className="tabular-nums shrink-0">{activeUniverse.sampleFixture.context}</span>
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  {activeUniverse.sampleFixture.odds.map((odd) => (
-                    <div
-                      key={odd.label}
-                      className="flex items-center justify-between rounded-lg border border-[#E2E6EC] bg-[#FFFFFF] px-2.5 py-2 text-xs"
-                    >
-                      <span className="text-[#5A6472]">{odd.label}</span>
-                      <span className="font-bold tabular-nums text-[#111315]">{odd.value}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="rounded-xl bg-[#F4F6F8] p-4 space-y-2 text-xs text-[#5A6472]">
+                <p className="font-semibold text-[#111315]">
+                  Trois repères visibles dès l’écran d’accueil :
+                </p>
+                <p>
+                  1. Accès immédiat <strong className="text-[#111315]">Log in / Registration</strong> en vert WinWin.
+                </p>
+                <p>
+                  2. Filtres par sport et distinction nette entre <strong className="text-[#111315]">Top LIVE</strong> et <strong className="text-[#111315]">Top pré-match</strong>.
+                </p>
+                <p>
+                  3. Barre inférieure dédiée : Populaire, Favoris, Ticket, Historique et Menu.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bandeau factuel sous le hero (4 piliers sans chiffres inventés) */}
+        {/* Bandeau factuel sous le hero */}
         <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#E2E6EC] pt-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs font-medium text-[#5A6472]">Couverture sportive</p>
+            <p className="text-xs font-medium text-[#5A6472]">Offre complète</p>
             <p className="mt-1 text-base font-bold text-[#111315]">
-              Football, Tennis, Basket, Hockey, Volley
+              Sports, Esports, Casino &amp; WinGames
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-[#5A6472]">Rythme de jeu</p>
+            <p className="text-xs font-medium text-[#5A6472]">Clarté d’usage</p>
             <p className="mt-1 text-base font-bold text-[#111315]">
-              Top LIVE &amp; Top pré-match réunis
+              Zéro surcharge sur l’écran d’accueil
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-[#5A6472]">Ergonomie tactile</p>
+            <p className="text-xs font-medium text-[#5A6472]">Confort mobile</p>
             <p className="mt-1 text-base font-bold text-[#111315]">
-              Bouton Bet slip central permanent
+              Navigation rapide à une main
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium text-[#5A6472]">Suivi simplifié</p>
+            <p className="text-xs font-medium text-[#5A6472]">Accompagnement</p>
             <p className="mt-1 text-base font-bold text-[#111315]">
-              Favoris, alertes et historique direct
+              Prise de contact directe ci-dessous
             </p>
           </div>
         </div>
