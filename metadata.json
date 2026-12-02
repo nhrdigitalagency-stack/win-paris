@@ -1,0 +1,6 @@
+{
+  "name": "WinWin — Paris sportifs, Esports et divertissement mobile",
+  "description": "Site vitrine officiel de WinWin : avantages compétitifs, expérience mobile fluide, témoignages et prise de contact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
